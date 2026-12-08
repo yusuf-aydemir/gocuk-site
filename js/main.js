@@ -163,9 +163,11 @@
     err.hidden = true;
     const day = parse(dIn.value).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
     const mode = fr.querySelector('input[name=r-mode]:checked').value;
-    const where = mode === 'al'
-      ? `Aracınızı ${v('r-addr')} adresinden teslim alıp onarımdan sonra size geri getireceğiz.`
-      : `Usta ${v('r-addr')} adresine gelecek, onarımı aracınızın yanında yapacak.`;
+    const where = {
+      gel: `Onarımı ${v('r-addr')} bölgesindeki kapalı garajınızda veya otoparkınızda yapacağız.`,
+      al: `Aracınızı ${v('r-addr')} bölgesinden teslim alıp onarımdan sonra size geri getireceğiz.`,
+      konus: `Onarımın nerede yapılacağını (${v('r-addr')}) telefonda birlikte belirleyeceğiz.`
+    }[mode];
     success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, where, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
   });
 }
