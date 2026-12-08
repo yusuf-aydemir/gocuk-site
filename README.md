@@ -1,6 +1,6 @@
 # Göçük Ustası – web sitesi
 
-Boyasız göçük onarımı için tek sayfalık site (taslak). Ana vurgu: dükkan yok, bu yüzden fiyat uygun; faturalı iş. Onarım kapalı alanda yapılır, yer her iş için müşteriyle birlikte ayarlanır. Hizmet bölgesi: Ankara ve çevresi.
+Boyasız göçük onarımı için tek sayfalık site (taslak). Uygun fiyat, fotoğrafla teklif, faturalı iş. Hizmet bölgesi: Ankara ve çevresi.
 
 - `index.html` – sayfa
 - `css/style.css` – tasarım
