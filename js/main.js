@@ -155,12 +155,17 @@
     const err = document.getElementById('r-err');
     const t = fr.querySelector('input[name=r-time]:checked');
     const miss = [];
+    if (!v('r-addr')) miss.push('adresinizi veya semtinizi');
     if (!t) miss.push('bir saat');
     if (!v('r-name')) miss.push('adınızı');
     if (!telOk(v('r-tel'))) miss.push('geçerli bir telefon numarası');
     if (miss.length) { err.textContent = 'Lütfen ' + miss.join(', ') + ' seçin veya yazın.'; err.hidden = false; return; }
     err.hidden = true;
     const day = parse(dIn.value).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
-    success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
+    const mode = fr.querySelector('input[name=r-mode]:checked').value;
+    const where = mode === 'al'
+      ? `Aracınızı ${v('r-addr')} adresinden teslim alıp onarımdan sonra size geri getireceğiz.`
+      : `Usta ${v('r-addr')} adresine gelecek, onarımı aracınızın yanında yapacak.`;
+    success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, where, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
   });
 }

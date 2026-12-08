@@ -1,6 +1,6 @@
 # Göçük Ustası – web sitesi
 
-Boyasız göçük onarımı için tek sayfalık site (taslak).
+Mobil boyasız göçük onarımı için tek sayfalık site (taslak). Dükkan yok, usta size gelir ya da aracı alıp getirir; dükkan masrafı olmadığı için fiyat uygun; faturalı iş.
 
 - `index.html` – sayfa
 - `css/style.css` – tasarım
