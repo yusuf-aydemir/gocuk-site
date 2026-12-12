@@ -1,10 +1,12 @@
 /* VOICE occasion: a confident local service landing page, plain and trustworthy
    IDEA the dent technician's striped reflection board: light lines bend at a dent, run straight once fixed
    PICTURE a glossy red door panel with reflection lines, drag to compare before and after
-   COLOUR dark ground (always, whatever the device setting), workshop graphite hero, paint red for calls to action and the call band
+   COLOUR white ground, workshop graphite hero, paint red for calls to action and the call band
    TYPE Barlow Condensed 700 display + Barlow text
    LAYOUT laptop: title row with buttons, panel full width beneath; phone: title, panel, buttons, sticky call bar */
-:root{color-scheme:dark;--bg:#111315;--ink:#eef0f2;--mute:#a9afb7;--surf:#1b1e22;--line:#2e3238;--red:#cc1520;--red2:#a50f18;--gra:#1a1d21}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#14161a,#eef0f2);--mute:light-dark(#585e66,#a9afb7);--surf:light-dark(#f3f4f6,#1b1e22);--line:light-dark(#dcdfe4,#2e3238);--red:#cc1520;--red2:#a50f18;--gra:#1a1d21}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -91,8 +93,7 @@ form[hidden]{display:none}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 label.f span{color:var(--mute);font-weight:400}
-input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Barlow,sans-serif;color:#fff;background:#2c3036;border:1.5px solid #5b626c;border-radius:10px}
-input::placeholder,textarea::placeholder{color:#a3aab3;opacity:1}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
 .drop{display:grid;place-items:center;gap:6px;text-align:center;padding:22px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--mute)}
