@@ -4,7 +4,8 @@
    COLOUR white ground, workshop graphite hero, paint red for calls to action and the call band
    TYPE Barlow Condensed 700 display + Barlow text
    LAYOUT laptop: title row with buttons, panel full width beneath; phone: title, panel, buttons, sticky call bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#14161a,#eef0f2);--mute:light-dark(#585e66,#a9afb7);--surf:light-dark(#f3f4f6,#1b1e22);--line:light-dark(#dcdfe4,#2e3238);--red:#cc1520;--red2:#a50f18;--gra:#1a1d21}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14161a;--mute:#585e66;--surf:#f3f4f6;--line:#dcdfe4;--red:#cc1520;--red2:#a50f18;--gra:#1a1d21}
+@media(prefers-color-scheme:dark){:root{--bg:#111315;--ink:#eef0f2;--mute:#a9afb7;--surf:#1b1e22;--line:#3a3f46}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
