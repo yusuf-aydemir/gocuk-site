@@ -93,7 +93,9 @@ form[hidden]{display:none}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 label.f span{color:var(--mute);font-weight:400}
-input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Barlow,sans-serif;color:#14161a;background:#ffffff;border:1.5px solid #9aa1aa;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}
+@media(prefers-color-scheme:dark){input[type=text],input[type=tel],input[type=date],select,textarea{color:#fff;background:#2c3036;border-color:#5b626c}input::placeholder,textarea::placeholder{color:#a3aab3}}
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
 .drop{display:grid;place-items:center;gap:6px;text-align:center;padding:22px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--mute)}
