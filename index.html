@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261213b">
+<link rel="stylesheet" href="css/style.css?v=20261213c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,13 +38,13 @@
     <ul class="badges">
       <li><svg><use href="#i-lira"/></svg>Uygun fiyat</li>
       <li><svg><use href="#i-bill"/></svg>Faturalı iş</li>
-      <li><svg><use href="#i-pin"/></svg>Ankara ve çevresi</li>
+      <li><svg><use href="#i-pin"/></svg>Çankaya, Ankara</li>
     </ul>
   </div>
   <div class="hc">
     <a class="btn red" href="#teklif" data-tab="q"><svg><use href="#i-cam"/></svg>Fotoğraf gönder, teklif al</a>
     <a class="btn ghost" href="#teklif" data-tab="r"><svg><use href="#i-cal"/></svg>Randevu al</a>
-    <small>Ankara ve çevresi · randevu ile</small>
+    <small>Çankaya, Ankara · randevu ile</small>
   </div>
   <div class="hp">
     <div class="cmp" data-p="hero" data-v="55"><svg role="img" aria-label="Göçüklü ve onarılmış kapı panelinin karşılaştırması"></svg><span class="tag l">Önce</span><span class="tag r">Sonra</span><input type="range" min="0" max="100" value="55" aria-label="Önce ve sonra karşılaştırması"></div>
@@ -69,8 +69,8 @@
   </div>
   <div class="opts">
     <div class="opt"><div class="ic"><svg><use href="#i-bill"/></svg></div><div><h3>Faturalı, resmi iş</h3><p>Her onarım için fatura keseriz. Şahıs araçları da şirket araçları da faturalı.</p></div></div>
-    <div class="opt"><div class="ic"><svg><use href="#i-van"/></svg></div><div><h3>Yeri birlikte ayarlarız</h3><p>Boyasız onarım kapalı ve aydınlık bir alanda yapılır. Aracınız kapalı bir garajda ya da kapalı otoparktaysa oraya geliriz. Böyle bir yeriniz yoksa aracınızı alır, onarımdan sonra size teslim ederiz.</p></div></div>
-    <div class="opt"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h3>Ankara ve çevresi</h3><p>Ankara ve çevresinde çalışıyoruz. Aracınızın bulunduğu semti yazın, size en uygun çözümü birlikte bulalım.</p></div></div>
+    <div class="opt"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><h3>Çankaya'daki atölyemizde</h3><p>Boyasız onarım kapalı ve aydınlık bir alanda yapılır. Aracınızı randevu saatinde Bişkek Caddesi'ndeki atölyemize getirirsiniz, onarım bitince teslim alırsınız. <a href="https://www.google.com/maps/search/?api=1&amp;query=Bi%C5%9Fkek+Cd.+No%3A99%2C+%C3%87ankaya%2C+Ankara" target="_blank" rel="noopener">Yol tarifi al</a></p></div></div>
+    <div class="opt"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><h3>Randevuyla, beklemeden</h3><p>Ankara'nın her yerinden ve çevresinden gelebilirsiniz. Gün ve saati siz seçin, aracınızı getirdiğinizde hemen işe başlayalım.</p></div></div>
   </div>
 </div></section>
 
@@ -90,7 +90,7 @@
   <ol class="steps">
     <li><div class="ic"><svg><use href="#i-cam"/></svg></div><h3>Fotoğraf gönderin</h3><p>Göçüğü iki farklı açıdan çekin ve aşağıdaki formdan yükleyin.</p></li>
     <li><div class="ic"><svg><use href="#i-tag"/></svg></div><h3>Fiyatı öğrenin</h3><p>Fotoğraflara bakıp size net bir fiyat ve süre bildiririz.</p></li>
-    <li><div class="ic"><svg><use href="#i-van"/></svg></div><h3>Gün ve yeri ayarlayın</h3><p>Gün ve saati siz seçin. Onarımın nerede yapılacağını birlikte belirleriz.</p></li>
+    <li><div class="ic"><svg><use href="#i-cal"/></svg></div><h3>Randevu alın</h3><p>Gün ve saati siz seçin, aracınızı Çankaya'daki atölyemize getirin.</p></li>
     <li><div class="ic"><svg><use href="#i-bill"/></svg></div><h3>Onarım ve fatura</h3><p>Göçük gider, boya orijinal kalır. Aracınızı faturasıyla teslim alırsınız.</p></li>
   </ol>
 </div></section>
@@ -125,10 +125,7 @@
     </form>
 
     <form id="fr" novalidate hidden>
-      <label class="f">Aracınız nerede? <span>semt veya ilçe</span><input type="text" id="r-addr" autocomplete="address-level2" placeholder="Örn. Çankaya, Ankara"></label>
-      <div class="f" style="display:grid;gap:6px;font-weight:600;font-size:15px">Kapalı bir garajınız veya kapalı otoparkınız var mı? <span style="color:var(--mute);font-weight:400">onarım kapalı alanda yapılır</span>
-        <div class="chips"><label><input type="radio" name="r-mode" value="gel" checked><span>Var, oraya gelin</span></label><label><input type="radio" name="r-mode" value="al"><span>Yok, aracı alıp getirin</span></label><label><input type="radio" name="r-mode" value="konus"><span>Bilmiyorum, konuşalım</span></label></div>
-      </div>
+      <p class="note" style="margin-top:0">Onarım atölyemizde yapılır: <b>Bişkek Cd. No:99 D:113, Çankaya, Ankara</b>. Aracınızı seçtiğiniz gün ve saatte getirin. <a href="https://www.google.com/maps/search/?api=1&amp;query=Bi%C5%9Fkek+Cd.+No%3A99%2C+%C3%87ankaya%2C+Ankara" target="_blank" rel="noopener">Yol tarifi al</a></p>
       <label class="f">Gün<input type="date" id="r-date"></label>
       <div class="f" style="display:grid;gap:6px;font-weight:600;font-size:15px">Saat <span id="r-dayinfo" style="color:var(--mute);font-weight:400"></span>
         <div class="chips" id="slots"></div>
@@ -149,7 +146,9 @@
     <div class="big">0555 555 55 55</div>
     <a class="btn red" href="tel:+905555555555"><svg><use href="#i-phone"/></svg>Ara</a>
     <a class="btn ghost" href="https://wa.me/905555555555"><svg><use href="#i-wa"/></svg>WhatsApp'tan yaz</a>
-    <ul class="badges"><li><svg><use href="#i-pin"/></svg>Ankara ve çevresi</li><li><svg><use href="#i-bill"/></svg>Faturalı</li></ul>
+    <ul class="badges"><li><svg><use href="#i-pin"/></svg>Çankaya, Ankara</li><li><svg><use href="#i-bill"/></svg>Faturalı</li></ul>
+    <p style="margin:0;color:#c5c9cf"><b style="color:#fff">Adres</b><br>Bişkek Cd. No:99 D:113<br>Çankaya, 06490 Ankara</p>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Bi%C5%9Fkek+Cd.+No%3A99%2C+%C3%87ankaya%2C+Ankara" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Yol tarifi al</a>
     <dl><dt>Pzt–Cum</dt><dd>09:00–18:00</dd><dt>Cumartesi</dt><dd>10:00–16:00</dd><dt>Pazar</dt><dd>Kapalı</dd></dl>
     <small style="color:#8d939b">Telefon ve saatler bu taslakta örnektir.</small>
   </aside>
@@ -163,8 +162,8 @@
 <section class="band" id="sss"><div class="wrap">
   <div class="sec-h"><h2>Sık sorulan sorular</h2></div>
   <div class="faq">
-    <div><h3>Onarımı nerede yapıyorsunuz?</h3><p>Boyasız onarım kapalı ve aydınlık bir alan ister. Aracınız kapalı bir garajda ya da kapalı otoparktaysa oraya geliriz. Değilse aracınızı alır, onarımdan sonra size teslim ederiz. Yeri her iş için sizinle birlikte belirleriz.</p></div>
-    <div><h3>Hangi bölgelerde çalışıyorsunuz?</h3><p>Ankara ve çevresinde. Aracınızın bulunduğu semti yazın, size dönelim.</p></div>
+    <div><h3>Onarımı nerede yapıyorsunuz?</h3><p>Çankaya'daki kapalı ve aydınlık atölyemizde: Bişkek Cd. No:99 D:113. Aracınızı randevu saatinde getirirsiniz, onarım bitince teslim alırsınız.</p></div>
+    <div><h3>Başka semtten gelebilir miyim?</h3><p>Elbette. Ankara'nın her yerinden ve çevre ilçelerden müşterilerimiz geliyor. Randevu alırsanız beklemeden işe başlarız.</p></div>
     <div><h3>Fatura kesiyor musunuz?</h3><p>Evet. Her onarım için fatura keseriz. Şahıs ve şirket araçları için faturalı çalışırız.</p></div>
     <div><h3>Boyasız göçük onarımı nedir?</h3><p>Göçük, özel aletlerle panelin arkasından yavaşça itilerek eski şekline getirilir. Macun ve boya kullanılmaz, bu yüzden orijinal boya ve aracın değeri korunur.</p></div>
     <div><h3>Her göçük onarılabilir mi?</h3><p>Boyası çatlamamış göçüklerin çoğu onarılır. Boya kırılmışsa veya panel kenarında keskin bir kırım varsa bunu fotoğraftan görür ve size söyleriz.</p></div>
@@ -176,7 +175,7 @@
 <footer class="band"><div class="wrap">
   <div><b>Göçük Ustası 06</b>Boyasız göçük onarımı. Uygun fiyat, faturalı iş.</div>
   <div><b>İletişim</b>0555 555 55 55<br>WhatsApp: 0555 555 55 55</div>
-  <div><b>Çalışma saatleri</b>Pzt–Cum 09:00–18:00<br>Cumartesi 10:00–16:00<br><br><b>Hizmet bölgesi</b>Ankara ve çevresi</div>
+  <div><b>Çalışma saatleri</b>Pzt–Cum 09:00–18:00<br>Cumartesi 10:00–16:00<br><br><b>Adres</b>Bişkek Cd. No:99 D:113<br>Çankaya, 06490 Ankara</div>
   <p class="fine">Bu sayfa bir taslaktır: telefon, saatler ve çizimler örnektir. Formlar henüz hiçbir yere gönderilmez.</p>
 </div></footer>
 
@@ -186,6 +185,6 @@
   <a class="btn ghost" href="#teklif" data-tab="q"><svg><use href="#i-cam"/></svg>Teklif</a>
 </div>
 
-<script src="js/main.js?v=20261213b"></script>
+<script src="js/main.js?v=20261213c"></script>
 </body>
 </html>

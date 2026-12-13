@@ -1,6 +1,6 @@
 # Göçük Ustası 06 – web sitesi
 
-Boyasız göçük onarımı için tek sayfalık site (taslak). Uygun fiyat, fotoğrafla teklif, faturalı iş. Hizmet bölgesi: Ankara ve çevresi.
+Boyasız göçük onarımı için tek sayfalık site (taslak). Uygun fiyat, fotoğrafla teklif, faturalı iş. Adres: Bişkek Cd. No:99 D:113, Çankaya, 06490 Ankara.
 
 - `index.html` – sayfa
 - `css/style.css` – tasarım

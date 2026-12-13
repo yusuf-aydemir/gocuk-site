@@ -155,19 +155,13 @@
     const err = document.getElementById('r-err');
     const t = fr.querySelector('input[name=r-time]:checked');
     const miss = [];
-    if (!v('r-addr')) miss.push('adresinizi veya semtinizi');
     if (!t) miss.push('bir saat');
     if (!v('r-name')) miss.push('adınızı');
     if (!telOk(v('r-tel'))) miss.push('geçerli bir telefon numarası');
     if (miss.length) { err.textContent = 'Lütfen ' + miss.join(', ') + ' seçin veya yazın.'; err.hidden = false; return; }
     err.hidden = true;
     const day = parse(dIn.value).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
-    const mode = fr.querySelector('input[name=r-mode]:checked').value;
-    const where = {
-      gel: `Onarımı ${v('r-addr')} bölgesindeki kapalı garajınızda veya otoparkınızda yapacağız.`,
-      al: `Aracınızı ${v('r-addr')} bölgesinden teslim alıp onarımdan sonra size geri getireceğiz.`,
-      konus: `Onarımın nerede yapılacağını (${v('r-addr')}) telefonda birlikte belirleyeceğiz.`
-    }[mode];
+    const where = 'Sizi Bişkek Cd. No:99 D:113, Çankaya adresindeki atölyemizde bekliyoruz.';
     success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, where, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
   });
 }
