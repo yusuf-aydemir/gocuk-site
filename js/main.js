@@ -105,10 +105,15 @@
   drop.addEventListener('dragleave', () => drop.classList.remove('on'));
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('on'); addFiles(e.dataTransfer.files); });
 
-  const success = (title, lines) => {
+  const WA = '905451804818';
+  const waUrl = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const success = (title, lines, msg) => {
+    const url = waUrl(msg);
+    const w = window.open(url, '_blank');
     fq.hidden = true; fr.hidden = true;
-    done.innerHTML = `<div class="ok" role="status"><h3>${esc(title)}</h3>${lines.map(l => `<p>${esc(l)}</p>`).join('')}<small>Bu bir taslak: talep hiçbir yere gönderilmedi. Gerçek sitede bu bilgiler size e-posta veya WhatsApp ile ulaşacak.</small><button type="button" class="btn ghost" id="again">Yeni talep</button></div>`;
+    done.innerHTML = `<div class="ok" role="status"><h3>${esc(title)}</h3>${lines.map(l => `<p>${esc(l)}</p>`).join('')}<a class="btn red" href="${esc(url)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp açılmadıysa buraya dokunun</a><button type="button" class="btn ghost" id="again">Yeni talep</button></div>`;
     document.getElementById('again').addEventListener('click', () => show(title.startsWith('Teklif') ? 'q' : 'r'));
+    if (!w) location.href = url;
   };
 
   fq.addEventListener('submit', (e) => {
@@ -118,14 +123,20 @@
     const miss = [];
     if (!v('q-name')) miss.push('adınızı');
     if (!telOk(v('q-tel'))) miss.push('geçerli bir telefon numarası');
-    if (!files.length) miss.push('en az bir fotoğraf');
     if (miss.length) { err.textContent = 'Lütfen ' + miss.join(', ') + ' ekleyin.'; err.hidden = false; return; }
     err.hidden = true;
     const back = fq.querySelector('input[name=q-back]:checked').value;
-    success('Teklif talebiniz alındı', [
-      `${v('q-name')}, ${files.length} fotoğraf ve "${v('q-loc')}" bilgisiyle talebiniz hazır.`,
-      back === 'WhatsApp' ? `Fiyatı ${v('q-tel')} numarasına WhatsApp'tan yazacağız.` : `Fiyat için sizi ${v('q-tel')} numarasından arayacağız.`
-    ]);
+    const msg = ['Merhaba, Göçük Ustası 06 sitesinden fiyat teklifi istiyorum.', '',
+      `*Ad:* ${v('q-name')}`, `*Telefon:* ${v('q-tel')}`,
+      v('q-car') && `*Araç:* ${v('q-car')}`, `*Göçük yeri:* ${v('q-loc')}`,
+      v('q-note') && `*Not:* ${v('q-note')}`,
+      `*Dönüş:* ${back === 'WhatsApp' ? "WhatsApp'tan yazın" : 'Beni arayın'}`, '',
+      files.length ? `${files.length} fotoğrafı bu mesajdan sonra gönderiyorum.` : 'Göçüğün fotoğraflarını bu mesajdan sonra gönderiyorum.'
+    ].filter(l => l !== false && l !== undefined).join('\n');
+    success("Talebiniz WhatsApp'a hazır", [
+      "WhatsApp'ta mesajınız hazır yazılmış olarak açıldı. Göndermek için \"Gönder\"e basın.",
+      'Ardından göçüğün fotoğraflarını aynı sohbete ekleyin. Fotoğraflara bakıp size net fiyatı bildiririz.'
+    ], msg);
   });
 
   // ---- Booking ----
@@ -138,12 +149,12 @@
   if (start.getDay() === 0) start.setDate(start.getDate() + 1);
   dIn.min = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
   dIn.value = ymd(start);
-  const taken = ['11:00', '14:00'];
+  const taken = [];
   const renderSlots = () => {
     if (!dIn.value) { slots.innerHTML = ''; info.textContent = 'önce bir gün seçin'; return; }
     const d = parse(dIn.value), wd = d.getDay();
     let hours = wd === 0 ? [] : wd === 6 ? [10, 11, 12, 13, 14, 15] : [9, 10, 11, 12, 13, 14, 15, 16, 17];
-    info.textContent = wd === 0 ? 'Pazar günleri kapalıyız, başka bir gün seçin' : d.toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'}) + ' · üstü çizili saatler dolu';
+    info.textContent = wd === 0 ? 'Pazar günleri kapalıyız, başka bir gün seçin' : d.toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'}) + ' · saati WhatsApp\'tan onaylarız';
     slots.innerHTML = hours.map(h => { const t = pad(h) + ':00', off = taken.includes(t); return `<label><input type="radio" name="r-time" value="${t}"${off ? ' disabled' : ''}><span>${t}</span></label>`; }).join('');
   };
   dIn.addEventListener('change', renderSlots);
@@ -161,7 +172,14 @@
     if (miss.length) { err.textContent = 'Lütfen ' + miss.join(', ') + ' seçin veya yazın.'; err.hidden = false; return; }
     err.hidden = true;
     const day = parse(dIn.value).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
-    const where = 'Sizi Bişkek Cd. No:99 D:113 (Car Pro Tech), Çankaya adresindeki atölyemizde bekliyoruz.';
-    success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, where, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
+    const msg = ['Merhaba, Göçük Ustası 06 sitesinden randevu almak istiyorum.', '',
+      `*Gün:* ${day}`, `*Saat:* ${t.value}`,
+      `*Ad:* ${v('r-name')}`, `*Telefon:* ${v('r-tel')}`,
+      v('r-car') && `*Araç:* ${v('r-car')}`
+    ].filter(l => l !== false && l !== undefined).join('\n');
+    success("Randevu talebiniz WhatsApp'a hazır", [
+      `${day}, saat ${t.value} için mesajınız WhatsApp'ta hazır yazılmış olarak açıldı. Göndermek için "Gönder"e basın.`,
+      'Randevuyu WhatsApp\'tan onaylarız. Adres: Bişkek Cd. No:99 D:113 (Car Pro Tech), Çankaya.'
+    ], msg);
   });
 }

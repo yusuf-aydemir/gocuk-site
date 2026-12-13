@@ -8,4 +8,4 @@ Boyasız göçük onarımı için tek sayfalık site (taslak). Uygun fiyat, foto
 
 Açmak için `index.html` dosyasına çift tıklayın veya VS Code'da "Live Server" eklentisiyle çalıştırın.
 
-Not: İsim, telefon (0555 555 55 55) ve saatler örnektir. Formlar henüz hiçbir yere gönderilmez.
+Telefon ve WhatsApp: 0545 180 48 18. Formlar gönderilince bilgiler hazır yazılmış bir WhatsApp mesajı olarak bu numaraya açılır; müşteri "Gönder"e basar, fotoğrafları sohbete kendisi ekler. Çalışma saatleri örnektir.
