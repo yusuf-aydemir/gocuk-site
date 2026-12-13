@@ -51,7 +51,7 @@ nav .btn{min-height:42px}
 .tag.l{left:12px}
 .tag.r{right:12px}
 .hint{margin-top:10px;color:#aeb3ba;font-size:14px}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding-inline:max(5vw,16px,(100% - 1240px)/2)}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding-inline:max(5vw,16px,calc((100% - 1240px)/2))}
 .badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
 .badges li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-weight:600;color:#fff}
 .badges svg{width:22px;height:22px;color:#ff5a63;flex:none}
