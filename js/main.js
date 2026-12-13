@@ -161,7 +161,7 @@
     if (miss.length) { err.textContent = 'Lütfen ' + miss.join(', ') + ' seçin veya yazın.'; err.hidden = false; return; }
     err.hidden = true;
     const day = parse(dIn.value).toLocaleDateString('tr-TR', {weekday: 'long', day: 'numeric', month: 'long'});
-    const where = 'Sizi Bişkek Cd. No:99 D:113, Çankaya adresindeki atölyemizde bekliyoruz.';
+    const where = 'Sizi Bişkek Cd. No:99 D:113 (Car Pro Tech), Çankaya adresindeki atölyemizde bekliyoruz.';
     success('Randevu talebiniz alındı', [`${day}, saat ${t.value}.`, where, `${v('r-name')}, randevuyu ${v('r-tel')} numarasından onaylayacağız.`]);
   });
 }
