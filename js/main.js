@@ -83,27 +83,6 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const telOk = (t) => t.replace(/\D/g, '').length >= 10;
 
-  // ---- Photos ----
-  let files = [];
-  const thumbs = document.getElementById('thumbs'), drop = document.getElementById('drop'), inp = document.getElementById('q-photos');
-  const renderThumbs = () => {
-    thumbs.innerHTML = files.map((f, i) => `<div><img alt="Yüklenen fotoğraf ${i + 1}" src="${f.url}"><button type="button" data-i="${i}" aria-label="Fotoğrafı kaldır">×</button></div>`).join('');
-  };
-  const addFiles = (list) => {
-    for (const f of list) {
-      if (!f.type.startsWith('image/') || files.length >= 6) continue;
-      files.push({f, url: URL.createObjectURL(f)});
-    }
-    renderThumbs();
-  };
-  inp.addEventListener('change', () => { addFiles(inp.files); inp.value = ''; });
-  thumbs.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    const [x] = files.splice(+b.dataset.i, 1); URL.revokeObjectURL(x.url); renderThumbs();
-  });
-  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('on'); });
-  drop.addEventListener('dragleave', () => drop.classList.remove('on'));
-  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('on'); addFiles(e.dataTransfer.files); });
 
   const WA = '905451804818';
   const waUrl = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
@@ -128,11 +107,11 @@
     const back = fq.querySelector('input[name=q-back]:checked').value;
     const msg = ['Merhaba, Göçük Ustası 06 sitesinden fiyat teklifi istiyorum.', '',
       `*Ad:* ${v('q-name')}`, `*Telefon:* ${v('q-tel')}`,
-      v('q-car') && `*Araç:* ${v('q-car')}`, `*Göçük yeri:* ${v('q-loc')}`,
-      v('q-note') && `*Not:* ${v('q-note')}`,
+      v('q-car') ? `*Araç:* ${v('q-car')}` : null, `*Göçük yeri:* ${v('q-loc')}`,
+      v('q-note') ? `*Not:* ${v('q-note')}` : null,
       `*Dönüş:* ${back === 'WhatsApp' ? "WhatsApp'tan yazın" : 'Beni arayın'}`, '',
-      files.length ? `${files.length} fotoğrafı bu mesajdan sonra gönderiyorum.` : 'Göçüğün fotoğraflarını bu mesajdan sonra gönderiyorum.'
-    ].filter(l => l !== false && l !== undefined).join('\n');
+      'Göçüğün fotoğraflarını bu mesajdan sonra gönderiyorum.'
+    ].filter(l => l !== null).join('\n');
     success("Talebiniz WhatsApp'a hazır", [
       "WhatsApp'ta mesajınız hazır yazılmış olarak açıldı. Göndermek için \"Gönder\"e basın.",
       'Ardından göçüğün fotoğraflarını aynı sohbete ekleyin. Fotoğraflara bakıp size net fiyatı bildiririz.'
@@ -175,8 +154,8 @@
     const msg = ['Merhaba, Göçük Ustası 06 sitesinden randevu almak istiyorum.', '',
       `*Gün:* ${day}`, `*Saat:* ${t.value}`,
       `*Ad:* ${v('r-name')}`, `*Telefon:* ${v('r-tel')}`,
-      v('r-car') && `*Araç:* ${v('r-car')}`
-    ].filter(l => l !== false && l !== undefined).join('\n');
+      v('r-car') ? `*Araç:* ${v('r-car')}` : null
+    ].filter(l => l !== null).join('\n');
     success("Randevu talebiniz WhatsApp'a hazır", [
       `${day}, saat ${t.value} için mesajınız WhatsApp'ta hazır yazılmış olarak açıldı. Göndermek için "Gönder"e basın.`,
       'Randevuyu WhatsApp\'tan onaylarız. Adres: Bişkek Cd. No:99 D:113 (Car Pro Tech), Çankaya.'
