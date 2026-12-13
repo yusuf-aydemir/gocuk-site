@@ -114,7 +114,7 @@
     ].filter(l => l !== null).join('\n');
     success("Talebiniz WhatsApp'a hazır", [
       "WhatsApp'ta mesajınız hazır yazılmış olarak açıldı. Göndermek için \"Gönder\"e basın.",
-      'Ardından göçüğün fotoğraflarını aynı sohbete ekleyin. Fotoğraflara bakıp size net fiyatı bildiririz.'
+      'Ardından göçüğün fotoğraflarını aynı sohbete ekleyin. Fotoğraflara bakıp size yaklaşık fiyatı bildiririz.'
     ], msg);
   });
 
